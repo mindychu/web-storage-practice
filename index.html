@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Module 4 Coding Activity - Web Storage - STARTER - PLEASE FORK</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:400,400i,700">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/default.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script><link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+<link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <header>
+	<h1>Module 4 JavaScript Practice - Web Storage</h1>
+	<p>The output for this activity will be visible on the page.</p>
+	<nav>
+		<h2 class="sr-only">Main Navigation</h2>
+		<ul>
+			<li><a href="#webStorageApi">Web Storage API</a></li>
+			<li><a href="#accessWebStorage">Accessing Web Storage Data</a></li>
+			<li><a href="#basic">Basic Storage</a></li>
+			<li><a href="#appendString">Appending to a Stored String</a></li>
+			<li><a href="#storeObjects">Storing Objects</a></li>
+		</ul>
+	</nav>
+</header>
+<main>
+	<h2 class="sr-only">Web Storage</h2>
+	<section id="webStorageApi">
+		<h3>Web Storage API</h3>
+		<p>The <strong>Web Storage API</strong> provides storage objects that allow JavaScript programs to securely store key/value pairs in the web browser. The Web Storage API supports two storage objects:</p>
+		<dl>
+			<dt>sessionStorage</dt>
+			<dd>this object stores key/value pairs for an origin that are only available for the duration of the session. Closing the browser or browser tab ends the session</dd>
+			
+			<dt>localStorage</dt>
+			<dd>this object stores key/value pairs for an origin that are stored indefinitely</dd>
+		</dl>
+		<p>An <strong>origin</strong> is a combination of scheme, hostname, and port number in a URL. Each of the following are examples of different origins:</p>
+		<ul>
+			<li>http://example.com/</li>
+			<li>http://www.example.com/</li>
+			<li>https://www.example.com/</li>
+			<li>http://www.example.com:8080/</li>
+		</ul>
+		<p>The browser stores the data for each origin separately and does not share the data between origins.</p>
+	</section>
+	<section id="accessWebStorage">
+		<h3>Accessing Web Storage Data</h3>
+		<p>The localStorage and sessionStorage objects provide methods for storing data, retrieving data, and removing data:</p>
+		<dl>
+			<dt>setItem(key, value)</dt>
+			<dd>stores the key string and associated value string in storage</dd>
+			
+			<dt>getItem(key)</dt>
+			<dd>returns the value associated with the key in storage or null if the key does not exist</dd>
+			
+			<dt>removeItem(key)</dt>
+			<dd>removes the key and associated value from storage</dd>
+			
+			<dt>clear()</dt>
+			<dd>removes all keys and associated values from storage</dd>
+		</dl>
+		<pre>
+			<code>
+<!-- 				 -->// if there is data in localStorage with a key of "playerName", 
+<!-- 				 -->// access its data to display on the page, along with the 
+<!-- 				 -->// difficultyLevel item data
+<!-- 				 -->if (localStorage.getItem("playerName")) {                
+<!-- 				 -->   playerNameWidget.value = localStorage.getItem("playerName");
+<!-- 				 -->   difficultyLevelWidget.value = localStorage.getItem("difficultyLevel");
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+	<section id="basic">
+		<h3>Basic Storage</h3>
+		<p>Let's practice some basic web storage and retieval by writing some text to local storage, and loading it to the page. Our function will check local storage to see if there is already a value stored for the current origin with this key, if there is one it will load it for us (so it would load automatically when the user came back to the page), if it isn't there already, the data will be saved to storage so it can be loaded to the page the next time the user visits. </p>
+		<form>
+			<label for="fName">Enter Your First Name:</label>
+			<span class="message">Please enter your first name</span>
+			<input type="text" name="fName" id="fName">
+			<input type="submit" name="basicSubmit" id="basicSubmit">
+		</form>
+		<p id="basicMsg"></p>
+	</section>
+	<section id="appendString">
+		<h3>Appending to a Stored String</h3>
+		<p>You can also store a value in your local storage and then continue to add to that string value as needed. Let's write some code that creates a basic to-do list that we'll save to local storage and allow the user to add to and remove items from as needed.</p>
+		<form>
+			<label for="item">Enter an Item to Add to Your List:</label>
+			<span class="message">Please enter an item and submit again</span>
+			<input type="text" name="item" id="item">
+			<input type="submit" name="itemSubmit" id="itemSubmit" value="Add to List">
+		</form>
+		<strong class="hidden">To-Do List</strong>
+		<ul id="todoList"></ul>
+	</section>
+	<div id="modal" class="hidden">
+		<div id="inner-modal">
+			<p></p>
+			<button id="confirm">Yes, Remove From List</button>
+			<button id="cancel">No, Do Not Remove From List</button>
+		</div>
+	</div>
+	<section id="storeObjects">
+		<h3>Storing Objects</h3>
+		<p>You can also store objects in local storage. They key/value pair syntax should sound familiar in that we use those to represent values in objects as well, but because each item in storage is a single pair you may think that it's necessary to store each property of the object separately. In fact, you can use the JSON methods stringify and parse to format your object data to save as a value in web storage and then use it again in your code, similar to the way you'd handle communicating with an API.</p>
+		<p id="objectDisplay"></p>
+		<form>
+			<label for="firstName">First Name:<span class="required">*</span></label>
+			<span class="message">Please enter your first name</span>
+			<input type="text" name="firstName" id="firstName">
+			<label for="lastName">Last Name:<span class="required">*</span></label>
+			<span class="message">Please enter your last name</span>
+			<input type="text" name="lastName" id="lastName">
+			<fieldset>
+				<legend>Contact Preference:<span class="required">*</span></legend>
+				<input type="radio" name="contactPref" id="prefEmail" checked>
+				<label for="email">Email</label>
+				<input type="radio" name="contactPref" id="prefPhone">
+				<label for="phone">Phone</label>
+			</fieldset>
+			<label for="myEmail">Email Address:<span class="required">*</span></label>
+			<span class="message">Please enter your email address</span>
+			<input type="email" name="myEmail" id="myEmail">
+			<label for="myPhone">Phone Number:<span class="hidden required">*</span></label>
+			<span class="message">Please enter your phone number</span>
+			<input type="tel" name="myPhone" id="myPhone">
+			<input type="submit" name="objSubmit" id="objSubmit">
+		</form>
+	</section>
+	<div id="modal2" class="hidden">
+		<div id="inner-modal2">
+			<p>There is already a user in local storage. Do you want to erase that user's information and save this information instead?</p>
+			<button id="confirm2">Yes, Add the New User to Storage</button>
+			<button id="cancel2">No, Do Not Replace the Original User in Storage</button>
+		</div>
+	</div>
+</main>
+<footer>
+	<p>Copyright &copy; 2022 Prof. Barnett GIT418</p>
+</footer>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>
